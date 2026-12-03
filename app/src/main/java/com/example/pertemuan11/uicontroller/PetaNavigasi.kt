@@ -9,9 +9,11 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.pertemuan11.uicontroller.route.DestinasiDetail
+import com.example.pertemuan11.uicontroller.route.DestinasiEdit
 import com.example.pertemuan11.uicontroller.route.DestinasiEntry
 import com.example.pertemuan11.uicontroller.route.DestinasiHome
 import com.example.pertemuan11.view.DetailSiswaScreen
+import com.example.pertemuan11.view.EditSiswaScreen
 import com.example.pertemuan11.view.EntrySiswaScreen
 import com.example.pertemuan11.view.HomeScreen
 
@@ -40,6 +42,11 @@ fun HostNavigasi(
             DetailSiswaScreen(
                 navigateToEditItem = {navController.navigate("${DestinasiEdit.route}/$it")},
                 navigateBack = { navController.navigate(DestinasiHome.route) })
+        }
+        composable(DestinasiEdit.routeWithArgs, arguments = listOf(navArgument(DestinasiEdit.itemIdArgs){
+            type= NavType.IntType})){
+            EditSiswaScreen(navigateBack = { navController.navigate(DestinasiHome.route) },
+                onNavigateUp = { navController.navigateUp() })
         }
     }
 }

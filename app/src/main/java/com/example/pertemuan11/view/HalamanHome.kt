@@ -1,6 +1,7 @@
 package com.example.pertemuan11.view
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -133,7 +134,7 @@ fun ErrorScreen(retryAction: () -> Unit, modifier: Modifier = Modifier) {
 fun DaftarSiswa(
     itemSiswa : List<DataSiswa>,
     //edit 2.1 : tambahkan parameter onSiswaClick
-
+    onSiswaClick: (DataSiswa) -> Unit,
     modifier: Modifier=Modifier
 ){
     LazyColumn (modifier = Modifier){
@@ -143,8 +144,8 @@ fun DaftarSiswa(
                 siswa = person,
                 modifier = Modifier
                     .padding(dimensionResource(id = R.dimen.padding_small))
-                //edit 2.2 jadikan itemsiswa menjadi clickable ()
-
+                    //edit 2.2 jadikan itemsiswa menjadi clickable ()
+                    .clickable { onSiswaClick(person) }
             )
         }
     }
